@@ -27,6 +27,13 @@
 		"url": "GameMap/HUD/Leader/",
 		"version": 1
 	},
+	"hudMap": {
+		"filename": "DvLyon_HUD_Map.js",
+		"name": "Map Name HUD",
+		"priority": "new",
+		"url": "GameMap/HUD/Map/",
+		"version": 1
+	},
 	"hudGold": {
 		"filename": "DvLyon_HUD_Gold.js",
 		"name": "Currency HUD",
