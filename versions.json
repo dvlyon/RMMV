@@ -26,5 +26,12 @@
 		"priority": "new",
 		"url": "GameMap/HUD/Gold/",
 		"version": 1
+	},
+	"hudParty": {
+		"filename": "DvLyon_HUD_Party.js",
+		"name": "Party HUD",
+		"priority": "new",
+		"url": "GameMap/HUD/Party/",
+		"version": 1
 	}
 }

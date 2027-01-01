@@ -16,6 +16,7 @@ There is no build step, package manager, bundler, linter or test suite. The file
 | `Scenes/Promo/` | `DvLyon_Promo.js`. A splash image shown before the title screen. |
 | `GameMap/HUD/Core/` | `DvLyon_HUD_Core.js`. The base window and map hooks that the HUD plugins share. |
 | `GameMap/HUD/Gold/` | `DvLyon_HUD_Gold.js`. Shows the party's currency on the map. Needs HUD Core. |
+| `GameMap/HUD/Party/` | `DvLyon_HUD_Party.js`. Shows the party members' faces, health and mana. Needs HUD Core. |
 | `Others/` | Plugins that are not published. See [Unpublished plugins](#unpublished-plugins). |
 | `versions.json` | The latest version of each published plugin. Live games read it. |
 
