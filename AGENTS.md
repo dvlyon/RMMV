@@ -15,7 +15,6 @@ There is no build step, package manager, bundler, linter or test suite. The file
 | `Utils/Core/` | `DvLyon_Core.js`. Shared helpers, engine fixes and the `Game_DvLyon` save object. Every other plugin depends on it. |
 | `Scenes/Promo/` | `DvLyon_Promo.js`. A splash image shown before the title screen. |
 | `Others/` | Plugins that are not published. See [Unpublished plugins](#unpublished-plugins). |
-| `DvLyon MV/` | The playground: a stock RPG Maker MV project for trying the plugins out. |
 | `versions.json` | The latest version of each published plugin. Live games read it. |
 
 A published plugin has its own folder, `<Category>/<Name>/`, which holds:
@@ -31,8 +30,8 @@ A published plugin has its own folder, `<Category>/<Name>/`, which holds:
 - Plugins are classic scripts that share one global scope. There are no modules, so `import`, `export` and npm packages are not available.
 - Engine globals (`DataManager`, `SceneManager`, `Game_Actor`, `$gameParty` and so on) exist before plugins load. `$data*` and `$game*` are still `null` at that point, so use them only inside functions.
 - `require` and `process` exist only in NW.js. Check `Utils.isNwjs()` before using them.
-- Don't edit the engine's own files, `DvLyon MV/js/rpg_*.js` and `DvLyon MV/js/libs/`. Change engine behavior from a plugin. Read them to check how an engine method works and who calls it.
-- The engine and the stock assets are proprietary and are not covered by this repository's license. Don't copy them into plugins or add more of them.
+- The engine's own files (`js/rpg_*.js`, `js/libs/`) and the stock assets are proprietary, and this repository is public. Never commit them here, not even as part of a test project.
+- Change engine behavior from a plugin, never by editing the engine. Read the engine's files in your own RPG Maker MV project to check how a method works and who calls it.
 
 ## Coding style
 
@@ -137,14 +136,8 @@ Games in the wild fetch `versions.json` from the `main` branch. Keep its path, k
 
 1. Check the syntax: `node --check <file>`.
 2. Check the JSON: `node -e "JSON.parse(require('fs').readFileSync('versions.json'))"`.
-3. Playtest in the playground: open `DvLyon MV/Game.rpgproject` in RPG Maker MV, and press F8 in the game for the developer console. Put `DvLyon_Core` above the other plugins in the Plugin Manager.
+3. Playtest in your own RPG Maker MV project, kept outside this repository. Put the plugin in its `js/plugins/` folder and `DvLyon_Core` above it in the Plugin Manager, and press F8 in the game for the developer console.
 4. Test the cases that usually break: a new game, loading a save made before the change, a battle test, an event test, and a browser deployment if the code touches NW.js.
-
-### Plugins in the playground
-
-`DvLyon MV/js/plugins/DvLyon_Core.js` is a symbolic link to `Utils/Core/DvLyon_Core.js`, so there is only one copy to edit. Link other plugins the same way, never copy them. On Windows, Git needs Developer Mode and `git config core.symlinks true` to create the link. Without them the file holds only a path, and the game fails to load the plugin.
-
-RPG Maker MV rewrites `data/` and `js/plugins.js` when it saves. Commit those changes only when they are meant to be part of the playground.
 
 ## Pull requests
 
