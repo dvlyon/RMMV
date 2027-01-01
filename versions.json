@@ -13,6 +13,13 @@
 		"url": "Scenes/Promo/",
 		"version": 3
 	},
+	"madeBy": {
+		"filename": "DvLyon_MadeBy.js",
+		"name": "MadeBy Scene",
+		"priority": "new",
+		"url": "Scenes/MadeBy/",
+		"version": 1
+	},
 	"hudCore": {
 		"filename": "DvLyon_HUD_Core.js",
 		"name": "HUD Core Functions",
