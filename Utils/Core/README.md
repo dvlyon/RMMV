@@ -39,6 +39,13 @@ If active, the game would start directly when there's no save game data. (Skips 
 
 ### Changelog
 
+* 3.0.0 - Jan 27
+  * Fixed a crash when loading a save made before the plugin was installed.
+  * Fixed `isHurt` being true for dying battlers, and `isOk` being true for badly hurt ones.
+  * Fixed `isPlayer` being true for followers and vehicles.
+  * Fixed crashes in `toTone` with missing or invalid values, and in `DvLyonTree` when the tree is empty.
+  * Fixed blank parameters being read as 0 instead of their default.
+  * Fixed an error in the console when the game is offline.
 * 2.0.0 - Jun 22
   * Project cleanup.
 
