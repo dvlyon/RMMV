@@ -12,5 +12,19 @@
 		"priority": "normal",
 		"url": "Scenes/Promo/",
 		"version": 3
+	},
+	"hudCore": {
+		"filename": "DvLyon_HUD_Core.js",
+		"name": "HUD Core Functions",
+		"priority": "new",
+		"url": "GameMap/HUD/Core/",
+		"version": 1
+	},
+	"hudGold": {
+		"filename": "DvLyon_HUD_Gold.js",
+		"name": "Currency HUD",
+		"priority": "new",
+		"url": "GameMap/HUD/Gold/",
+		"version": 1
 	}
 }
