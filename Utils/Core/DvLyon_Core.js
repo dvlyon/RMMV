@@ -7,7 +7,7 @@
 
 var DvLyon = DvLyon || {};
 DvLyon.Core = DvLyon.Core || {};
-DvLyon.Core.version = 2;
+DvLyon.Core.version = 3;
 
 /*:
 @plugindesc Core Functions
@@ -53,6 +53,9 @@ appreciate it!
 
 function toNumber(str, def) {
 	if (str === 0) return 0
+	if (typeof str === 'string') {
+		str = str.trim()
+	}
 	return isNaN(str) ? def : +(str || def)
 }
 
@@ -88,12 +91,12 @@ function toDimColor(dim) {
 }
 
 function toTone(tone) {
-	tone = tone.split(',')
+	tone = (tone || '').split(',')
 	let rgbg = []
 	for (let i = 0; i < 3; i++) {
-		rgbg.push(toNumber(tone[i] || 0).clamp(-255, 255))
+		rgbg.push(toNumber(tone[i], 0).clamp(-255, 255))
 	}
-	rgbg.push(toNumber(tone[3] || 0).clamp(0, 255))
+	rgbg.push(toNumber(tone[3], 0).clamp(0, 255))
 	return rgbg
 }
 
@@ -198,7 +201,8 @@ function DvLyonTree() {
 	const _DataManager_extractSaveContents = DataManager.extractSaveContents
 	DataManager.extractSaveContents = function(contents) {
 		_DataManager_extractSaveContents.call(this, contents)
-		$gameDvLyon = contents.dvlyon
+		// Saves made before this plugin was installed don't have this object.
+		$gameDvLyon = contents.dvlyon || new Game_DvLyon()
 	}
 
 	/* ConfigManager */
@@ -226,7 +230,7 @@ function DvLyonTree() {
 
 	const _SceneManager_initNwjs = SceneManager.initNwjs
 	SceneManager.initNwjs = function() {
-		_SceneManager_initNwjs.call(this, arguments)
+		_SceneManager_initNwjs.call(this)
 		if (Utils.isNwjs()) {
 			const dw = DvLyon.Core.ScreenWidth - window.innerWidth
 			const dh = DvLyon.Core.ScreenHeight - window.innerHeight
@@ -264,11 +268,11 @@ function DvLyonTree() {
 	}
 
 	Game_BattlerBase.prototype.isHurt = function() {
-		return this.isAlive() && this._hp < this.mhp * 3 / 4 && !this.isBadlyHurt()
+		return this.isAlive() && this._hp < this.mhp * 3 / 4 && !this.isBadlyHurt() && !this.isDying()
 	}
 
 	Game_BattlerBase.prototype.isOk = function() {
-		return this.isAlive() && this._hp < this.mhp && !this.isHurt()
+		return this.isAlive() && this._hp < this.mhp && this._hp >= this.mhp * 3 / 4
 	}
 
 	Game_BattlerBase.prototype.isPerfect = function() {
@@ -282,7 +286,7 @@ function DvLyonTree() {
 	}
 
 	Game_CharacterBase.prototype.isPlayer = function() {
-		return !this._eventId
+		return this === $gamePlayer
 	}
 
 	//-----------------------------------------------------------------------------
@@ -306,7 +310,9 @@ function DvLyonTree() {
 			const layer = scene._windowLayer
 			if (!!layer.children) {
 				layer.children.forEach(function(win) {
-					win.resetFontSettings()
+					if (!!win.resetFontSettings) {
+						win.resetFontSettings()
+					}
 					if (!!win.refresh) {
 						win.refresh()
 					}
@@ -382,7 +388,8 @@ function DvLyonTree() {
 
 	DvLyonTree.prototype.add = function(data, toNodeData, extra) {
 		const node = new DvLyonTreeNode(data, extra)
-		let parent = toNodeData ? this.findBFS(toNodeData) : null
+		const hasParent = toNodeData !== undefined && toNodeData !== null
+		const parent = hasParent ? this.findBFS(toNodeData) : null
 		if (parent) {
 			parent.children.push(node)
 		} else {
@@ -395,16 +402,14 @@ function DvLyonTree() {
 	}
 
 	DvLyonTree.prototype.findBFS = function(data) {
-		let queue = [this.root]
-		if (queue) {
-			while(queue.length) {
-				const node = queue.shift()
-				if (node.data === data) {
-					return node
-				}
-				for (let i = 0; i < node.children.length; i++) {
-					queue.push(node.children[i])
-				}
+		let queue = this.root ? [this.root] : []
+		while (queue.length) {
+			const node = queue.shift()
+			if (node.data === data) {
+				return node
+			}
+			for (let i = 0; i < node.children.length; i++) {
+				queue.push(node.children[i])
 			}
 		}
 		return null
@@ -432,6 +437,9 @@ function versionChecker() {
 			const text = 'An updated version of DvLyon_Core is available at https://dvlyon.com/rmmv/plugins/core'
 			console.info(text)
 		}
+	})
+	.catch(function() {
+		// The player may be offline. The check is optional, so ignore it.
 	})
 }
 

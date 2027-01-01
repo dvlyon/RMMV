@@ -4,7 +4,7 @@
 		"name": "Core Functions",
 		"priority": "high",
 		"url": "Utils/Core/",
-		"version": 2
+		"version": 3
 	},
     "promo": {
 		"filename": "DvLyon_Promo.js",
