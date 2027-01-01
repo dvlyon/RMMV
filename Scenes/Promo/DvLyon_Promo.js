@@ -7,7 +7,7 @@
 
 var DvLyon = DvLyon || {};
 DvLyon.Promo = DvLyon.Promo || {};
-DvLyon.Promo.version = 2;
+DvLyon.Promo.version = 3;
 
 /*:
 @plugindesc Promo Scene
@@ -68,15 +68,15 @@ if (DvLyon && DvLyon.Core && DvLyon.Core.version >= 2) {
 
 	/* Scene_Boot */
 
-	const _Scene_Boot_loadSystemImages = Scene_Boot.prototype.loadSystemImages
-	Scene_Boot.prototype.loadSystemImages = function() {
+	const _Scene_Boot_loadSystemImages = Scene_Boot.loadSystemImages
+	Scene_Boot.loadSystemImages = function() {
 		_Scene_Boot_loadSystemImages.call(this)
 		ImageManager.loadDvLyon(DvLyon.Promo.Image)
 	}
 
 	const _Scene_Boot_start = Scene_Boot.prototype.start
 	Scene_Boot.prototype.start = function() {
-		if (!DataManager.isBattleTest() && !DataManager.isEventTest()) {
+		if (DvLyon.Promo.Image && !DataManager.isBattleTest() && !DataManager.isEventTest()) {
 			SceneManager.goto(Scene_DvLyonPromo)
 		} else {
 			_Scene_Boot_start.call(this)
@@ -89,7 +89,7 @@ if (DvLyon && DvLyon.Core && DvLyon.Core.version >= 2) {
 	// The scene class for showing the DvLyon Games splash screen.
 
 	function Scene_DvLyonPromo() {
-	    this.initialize.apply(this, arguments)
+		this.initialize.apply(this, arguments)
 	}
 
 	Scene_DvLyonPromo.prototype = Object.create(Scene_Base.prototype)
@@ -165,7 +165,9 @@ if (DvLyon && DvLyon.Core && DvLyon.Core.version >= 2) {
 } else {
 	const text = 'DvLyon_Promo requires DvLyon_Core at the latest version to run.'
 	console.error(text)
-	require('nw.gui').Window.get().showDevTools()
+	if (Utils.isNwjs()) {
+		require('nw.gui').Window.get().showDevTools()
+	}
 }
 
 //=============================================================================
@@ -180,10 +182,13 @@ function versionChecker() {
 		return response.json()
 	})
 	.then(function(body) {
-        if (body && body.promo && (body.promo.version > DvLyon.Promo.version)) {
+		if (body && body.promo && (body.promo.version > DvLyon.Promo.version)) {
 			const text = 'An updated version of DvLyon_Promo is available at https://dvlyon.com/rmmv/plugins/promo'
 			console.info(text)
 		}
+	})
+	.catch(function() {
+		// The player may be offline. The check is optional, so ignore it.
 	})
 }
 
