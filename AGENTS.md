@@ -15,6 +15,7 @@ There is no build step, package manager, bundler, linter or test suite. The file
 | `Utils/Core/` | `DvLyon_Core.js`. Shared helpers, engine fixes and the `Game_DvLyon` save object. Every other plugin depends on it. |
 | `Scenes/Promo/` | `DvLyon_Promo.js`. A splash image shown before the title screen. |
 | `GameMap/HUD/Core/` | `DvLyon_HUD_Core.js`. The base window and map hooks that the HUD plugins share. |
+| `GameMap/HUD/Leader/` | `DvLyon_HUD_Leader.js`. Shows the leader's face, name, health and mana. Needs HUD Core. |
 | `GameMap/HUD/Gold/` | `DvLyon_HUD_Gold.js`. Shows the party's currency on the map. Needs HUD Core. |
 | `Others/` | Plugins that are not published. See [Unpublished plugins](#unpublished-plugins). |
 | `versions.json` | The latest version of each published plugin. Live games read it. |
