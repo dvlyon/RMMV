@@ -29,7 +29,7 @@ Simply install, activate and configure parameters.
 ##### Image
 ###### file
 
-Image to be displayed before game load.
+Image to be displayed before game load. If it is empty, the scene is skipped.
 
 ##### Fade Speed
 ###### number
@@ -38,6 +38,11 @@ Fading speed for the displayed image.
 
 ### Changelog
 
+* 3.0.0 - Jan 27
+  * The scene is skipped when no image is set, instead of showing a blank screen.
+  * The image now starts loading during boot on RPG Maker MV 1.6.
+  * Fixed an error in browsers when DvLyon Core is missing.
+  * Fixed an error in the console when the game is offline.
 * 2.0.0 - Jun 22
   * Project cleanup.
 
