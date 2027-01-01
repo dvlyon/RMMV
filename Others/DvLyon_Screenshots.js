@@ -1,38 +1,25 @@
+"use strict";
+
 //=============================================================================
-// Musubi Game Studio
-// Musubi_Screenshot.js
+// DvLyon
+// RPG Maker MV - DvLyon_Screenshots.js
 //=============================================================================
 
-var Imported = Imported || {};
-Imported.Musubi_Screenshot = true;
-
-var Musubi = Musubi || {};
-Musubi.Screenshot = Musubi.Screenshot || {};
-Musubi.Screenshot.version = 1;
+var DvLyon = DvLyon || {};
+DvLyon.Screenshots = DvLyon.Screenshots || {};
+DvLyon.Screenshots.version = 1;
 
 /*:
--------------------------------------------------------------------------
-@title Musubi Screenshot
-@author Musubi @ https://gamestudio.musubiapp.com
-@date Feb 21, 2019
-@version 1.0.0
-@filename Musubi_Screenshot.js
-@url https://gamestudio.musubiapp.com
-
-Contact:
-
-* Main Website: https://gamestudio.musubiapp.com
-* Twitter: https://twitter.com/MusubiTeam
-
--------------------------------------------------------------------------------
-@plugindesc Musubi Screenshot
-@help 
--------------------------------------------------------------------------------
+@plugindesc Save screenshots with Print Screen
+@author DvLyon - https://dvlyon.com
+@help
 == Description ==
 
-Musubi Screenshot.
+Press Print Screen to save a screenshot of the game as a PNG file.
 
-Just press PrtSc!
+Screenshots are saved in a Screenshots folder next to the game's index.html,
+where the save folder is. This works on desktop only, not in browsers or on
+mobile devices.
 
 == License ==
 
@@ -40,58 +27,77 @@ Just press PrtSc!
   License, v. 2.0. If a copy of the MPL was not distributed with this
   file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
-== Terms of Use ==
+== Contributing ==
 
-If you could credit Musubi and https://gamestudio.musubiapp.com, we'd really
+If you could credit DvLyon and https://dvlyon.com, I'd really
 appreciate it!
-
-We want to keep growing and making your RMMV experience better!
-
-== Change Log ==
-
-1.0.0 - Feb 21, 2019
- * Release.
-
-== Usage ==
-
-Install.
-
-== Notes ==
-
--------------------------------------------------------------------------------
-
- *
 */
 
+//=============================================================================
+// Plugin Start
+//=============================================================================
+
 (function() {
-	makeFileName = function() {
-		var date = new Date()
-		return date.getFullYear() + '' + (date.getMonth() + 1) + '' + date.getDate() + '' + date.getHours() + '' + date.getMinutes() + '' + date.getSeconds() + '.png'
+
+	//=============================================================================
+	// Managers
+	//=============================================================================
+
+	/* StorageManager */
+
+	StorageManager.screenshotDirectoryPath = function() {
+		const path = require('path')
+		return path.join(path.dirname(process.mainModule.filename), 'Screenshots')
 	}
 
-	takeScreenshot = function() {
-		if (!Utils.isNwjs()) return
+	/* SceneManager */
 
-		var fs = require('fs')
-		var path = './Screenshots'
+	SceneManager.makeScreenshotName = function() {
+		const date = new Date()
+		const day = [date.getFullYear(), (date.getMonth() + 1).padZero(2), date.getDate().padZero(2)].join('')
+		const time = [date.getHours().padZero(2), date.getMinutes().padZero(2), date.getSeconds().padZero(2)].join('')
+		return day + '-' + time + '-' + date.getMilliseconds().padZero(3) + '.png'
+	}
 
-		fs.mkdir(path, function() {
-			var fileName = path + '/' + makeFileName()
-
-			var snap = SceneManager.snap()
-			var urlData = snap._canvas.toDataURL()
-			var base64Data = urlData.replace(/^data:image\/png;base64,/, "")
-
-			fs.writeFile(fileName, base64Data, 'base64')
+	SceneManager.takeScreenshot = function() {
+		if (!Utils.isNwjs() || !this._scene) {
+			return
+		}
+		const fs = require('fs')
+		const path = require('path')
+		const directory = StorageManager.screenshotDirectoryPath()
+		const filePath = path.join(directory, this.makeScreenshotName())
+		const data = this.snap().canvas.toDataURL('image/png').replace(/^data:image\/png;base64,/, '')
+		const onError = function(error) {
+			if (error) {
+				console.error('DvLyon_Screenshots could not save ' + filePath, error)
+			}
+		}
+		fs.mkdir(directory, function(error) {
+			if (error && error.code !== 'EEXIST') {
+				onError(error)
+			} else {
+				fs.writeFile(filePath, data, 'base64', onError)
+			}
 		})
 	}
 
-	var _Input_onKeyUp = Input._onKeyUp
+	//=============================================================================
+	// Extra
+	//=============================================================================
+
+	/* Input */
+
+	const _Input_onKeyUp = Input._onKeyUp
 	Input._onKeyUp = function(event) {
 		_Input_onKeyUp.call(this, event)
-		if (event.keyCode === 44) {
-			takeScreenshot()
+		if (event.keyCode === 44) { // Print Screen only sends a key up event.
+			SceneManager.takeScreenshot()
 		}
 	}
 
 })()
+
+//=============================================================================
+// Plugin End
+//=============================================================================
