@@ -166,5 +166,5 @@ Most files in `Others/` were written for an older, unpublished core called `Musu
 
 - `DvLyon_Names.js`: shows names above events, the player and vehicles. Moved to `DvLyon_Core`.
 - `DvLyon_Screenshots.js`: saves a screenshot when the player presses Print Screen. It needs no core.
-- `DvLyon_UniqueEquips.js`: makes every weapon and armor a separate item.
+- `DvLyon_UniqueEquips.js`: makes every weapon and armor a separate item. Moved to `DvLyon_Core`.
 - `DvLyon_Enchantments.js`: an earlier draft of `DvLyon_UniqueEquips.js`. Don't use both.
