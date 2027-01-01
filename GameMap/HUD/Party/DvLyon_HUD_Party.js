@@ -170,8 +170,16 @@ if (DvLyon && DvLyon.Core && DvLyon.Core.version >= 3 && DvLyon.HUDCore && DvLyo
 	const _Scene_Map_createDvLyonHUDWindows = Scene_Map.prototype.createDvLyonHUDWindows
 	Scene_Map.prototype.createDvLyonHUDWindows = function() {
 		_Scene_Map_createDvLyonHUDWindows.call(this)
+		this.reserveDvLyonHUDPartyImages()
 		this._dvLyonHUDPartyWindow = new Window_DvLyonHUDParty()
 		this.addChild(this._dvLyonHUDPartyWindow)
+	}
+
+	// The map waits for these, so the HUD is complete when it first shows.
+	Scene_Map.prototype.reserveDvLyonHUDPartyImages = function() {
+		$gameParty.allMembers().forEach(function(actor) {
+			ImageManager.reserveFace(actor.faceName())
+		})
 	}
 
 	//=============================================================================
