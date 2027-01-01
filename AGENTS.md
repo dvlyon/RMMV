@@ -162,9 +162,9 @@ RPG Maker MV rewrites `data/` and `js/plugins.js` when it saves. Commit those ch
 
 ## Legacy plugins
 
-The files in `Others/` were written for an older, unpublished core called `Musubi_Core`, which is not in this repository. They refer to `Musubi`, `Game_Musubi` and `$gameMusubi`, so they do not run with `DvLyon_Core` as they are. Don't copy their style. When you work on one, move it to `DvLyon_Core` and the style above.
+Most files in `Others/` were written for an older, unpublished core called `Musubi_Core`, which is not in this repository. A file that still refers to `Musubi`, `Game_Musubi` or `$gameMusubi` does not run with `DvLyon_Core`. Don't copy its style. When you work on one, move it to `DvLyon_Core` and the style above.
 
-- `DvLyon_Names.js`: shows names above events, the player and vehicles.
+- `DvLyon_Names.js`: shows names above events, the player and vehicles. Moved to `DvLyon_Core`.
 - `DvLyon_Screenshots.js`: saves a screenshot when the player presses Print Screen. It needs no core.
 - `DvLyon_UniqueEquips.js`: makes every weapon and armor a separate item.
 - `DvLyon_Enchantments.js`: an earlier draft of `DvLyon_UniqueEquips.js`. Don't use both.
