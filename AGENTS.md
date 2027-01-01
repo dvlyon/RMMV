@@ -14,7 +14,7 @@ There is no build step, package manager, bundler, linter or test suite. The file
 | --- | --- |
 | `Utils/Core/` | `DvLyon_Core.js`. Shared helpers, engine fixes and the `Game_DvLyon` save object. Every other plugin depends on it. |
 | `Scenes/Promo/` | `DvLyon_Promo.js`. A splash image shown before the title screen. |
-| `Others/` | Older plugins that are not published. See [Legacy plugins](#legacy-plugins). |
+| `Others/` | Plugins that are not published. See [Unpublished plugins](#unpublished-plugins). |
 | `DvLyon MV/` | The playground: a stock RPG Maker MV project for trying the plugins out. |
 | `versions.json` | The latest version of each published plugin. Live games read it. |
 
@@ -160,11 +160,10 @@ RPG Maker MV rewrites `data/` and `js/plugins.js` when it saves. Commit those ch
 - Check that a version increase appears in the plugin, `versions.json` and the changelog.
 - Missing semicolons, `function` expressions and prototype classes are deliberate. Don't report them.
 
-## Legacy plugins
+## Unpublished plugins
 
-Most files in `Others/` were written for an older, unpublished core called `Musubi_Core`, which is not in this repository. A file that still refers to `Musubi`, `Game_Musubi` or `$gameMusubi` does not run with `DvLyon_Core`. Don't copy its style. When you work on one, move it to `DvLyon_Core` and the style above.
+The plugins in `Others/` follow the style above, but they have no README, no entry in `versions.json` and no version checker.
 
-- `DvLyon_Names.js`: shows names above events, the player and vehicles. Moved to `DvLyon_Core`.
+- `DvLyon_Names.js`: shows names above events, the player and vehicles.
 - `DvLyon_Screenshots.js`: saves a screenshot when the player presses Print Screen. It needs no core.
-- `DvLyon_UniqueEquips.js`: makes every weapon and armor a separate item. Moved to `DvLyon_Core`.
-- `DvLyon_Enchantments.js`: an earlier draft of `DvLyon_UniqueEquips.js`. Don't use both.
+- `DvLyon_UniqueEquips.js`: makes every weapon and armor a separate item.
