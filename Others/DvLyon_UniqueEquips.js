@@ -87,7 +87,8 @@ if (DvLyon && DvLyon.Core && DvLyon.Core.version >= 3) {
 	const _DataManager_extractSaveContents = DataManager.extractSaveContents
 	DataManager.extractSaveContents = function(contents) {
 		_DataManager_extractSaveContents.call(this, contents)
-		if (!$gameDvLyon._equips) {
+		// Check the save itself, because Core fills in a missing $gameDvLyon.
+		if (!contents.dvlyon || !contents.dvlyon._equips) {
 			$gameDvLyon.convertEquips()
 		}
 	}
