@@ -15,6 +15,7 @@ There is no build step, package manager, bundler, linter or test suite. The file
 | `Utils/Core/` | `DvLyon_Core.js`. Shared helpers, engine fixes and the `Game_DvLyon` save object. Every other plugin depends on it. |
 | `Scenes/Promo/` | `DvLyon_Promo.js`. A splash image shown before the title screen. |
 | `Scenes/MadeBy/` | `DvLyon_MadeBy.js`. A list of splash images shown before the title screen. |
+| `System/MonsterBox/Core/` | `DvLyon_MonsterBoxCore.js`. Adds a battle command that tames enemies into the party. |
 | `GameMap/HUD/Core/` | `DvLyon_HUD_Core.js`. The base window and map hooks that the HUD plugins share. |
 | `GameMap/HUD/Leader/` | `DvLyon_HUD_Leader.js`. Shows the leader's face, name, health and mana. Needs HUD Core. |
 | `GameMap/HUD/Map/` | `DvLyon_HUD_Map.js`. Shows the map's display name. Needs HUD Core. |
